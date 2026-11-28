@@ -43,3 +43,11 @@ Investigador compile: 'suscribirseA: unaPregunta
 Investigador compile: 'suscripciones
     ^ suscripciones
 '.
+
+Investigador compile: 'notificarPregunta: unaPregunta evidencia: unaEvidencia
+    (suscripciones includes: unaPregunta) ifTrue: [
+        Transcript show: ''Alerta para '', codigo; cr.
+        Transcript show: ''Pregunta: '', unaPregunta; cr.
+        Transcript show: ''Nueva evidencia: '', unaEvidencia; cr
+    ]
+'.
