@@ -1,11 +1,12 @@
 
 (Object << #Investigador
-    slots: { #codigo . #preguntas . #suscripciones };
+    slots: { #codigo . #preguntas . #suscripciones . #respuestas };
     package: 'Halley7') install.
 
 Investigador compile: 'initialize
     super initialize.
     preguntas := OrderedCollection new.
+    respuestas := OrderedCollection new.
     suscripciones := OrderedCollection new
 '.
 
@@ -50,4 +51,21 @@ Investigador compile: 'notificarPregunta: unaPregunta evidencia: unaEvidencia
         Transcript show: ''Pregunta: '', unaPregunta; cr.
         Transcript show: ''Nueva evidencia: '', unaEvidencia; cr
     ]
+'.
+
+Investigador compile: 'consultar: unaPregunta
+    | respuesta |
+
+    respuesta := ZnClient new
+        post: ''http://127.0.0.1:8081/consulta''
+        contents: unaPregunta.
+
+    self agregarPregunta: unaPregunta.
+    respuestas add: (unaPregunta, '' -> '', respuesta).
+
+    Transcript show: codigo, '': '', respuesta; cr
+'.
+
+Investigador compile: 'respuestas
+    ^ respuestas
 '.
