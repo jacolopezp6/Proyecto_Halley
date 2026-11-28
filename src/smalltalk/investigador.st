@@ -1,11 +1,12 @@
 
 (Object << #Investigador
-    slots: { #codigo . #preguntas };
+    slots: { #codigo . #preguntas . #suscripciones };
     package: 'Halley7') install.
 
 Investigador compile: 'initialize
     super initialize.
-    preguntas := OrderedCollection new
+    preguntas := OrderedCollection new.
+    suscripciones := OrderedCollection new
 '.
 
 Investigador compile: 'codigo: unCodigo
@@ -29,4 +30,16 @@ Investigador compile: 'mostrarPreguntas
     preguntas do: [ :pregunta |
         Transcript show: pregunta; cr
     ]
+'.
+
+Investigador compile: 'suscribirseA: unaPregunta
+    (preguntas includes: unaPregunta) ifTrue: [
+        (suscripciones includes: unaPregunta) ifFalse: [
+            suscripciones add: unaPregunta
+        ]
+    ]
+'.
+
+Investigador compile: 'suscripciones
+    ^ suscripciones
 '.
