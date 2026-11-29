@@ -11,17 +11,24 @@ investigador2 := Investigador new.
 investigador2 codigo: 'INV-002'.
 
 [
-    investigador1 agregarPregunta: pregunta.
-    terminado signal.
+    [ investigador1 consultar: pregunta ]
+        ensure: [ terminado signal ]
 ] fork.
 
 [
-    investigador2 agregarPregunta: pregunta.
-    terminado signal.
+    [ investigador2 consultar: pregunta ]
+        ensure: [ terminado signal ]
 ] fork.
 
 terminado wait.
 terminado wait.
 
-Transcript show: investigador1 codigo, ': ', investigador1 preguntas first; cr.
-Transcript show: investigador2 codigo, ': ', investigador2 preguntas first; cr.
+Transcript show: 'Respuestas INV-001: ',
+    investigador1 respuestas size printString; cr.
+
+Transcript show: 'Respuestas INV-002: ',
+    investigador2 respuestas size printString; cr.
+
+Transcript show: 'Respuestas iguales: ',
+    (investigador1 respuestas first = investigador2 respuestas first)
+        printString; cr.
