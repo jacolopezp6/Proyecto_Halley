@@ -20,6 +20,7 @@ import Data.Char (ord)
 import Data.Text (Text)
 import qualified Data.Text as T
 import Data.Time (UTCTime, defaultTimeLocale, formatTime, parseTimeM)
+import Data.Time.Clock.POSIX (POSIXTime, utcTimeToPOSIXSeconds)
 import Numeric (showHex)
 
 data EventType
@@ -51,6 +52,7 @@ data Diagnostic = Diagnostic
 data Event = Event
   { eventId :: Text
   , sourceId :: Text
+  , sourceSha256 :: Maybe Text
   , sourceRecordId :: Text
   , recordOriginal :: Text
   , occurredAtUtc :: Maybe UTCTime
@@ -59,7 +61,6 @@ data Event = Event
   , content :: Map Text Text
   , validationStatus :: ValidationStatus
   , diagnostics :: [Diagnostic]
-  , provenanceSha256 :: Maybe Text
   , ingestedAtUtc :: Maybe UTCTime
   }
   deriving (Eq, Show)
@@ -116,7 +117,7 @@ renderReportWithQueries events queries = T.unlines (header <> summary <> timelin
   where
     ordered = orderTimeline events
     invalidEvents = filter ((/= Valid) . validationStatus) ordered
-    header = ["# Halley-7 — informe de ingesta", "", "> Conjunto de demostración: verificar contra las fuentes originales antes de extraer conclusiones del caso.", ""]
+    header = ["# Halley-7 — informe de ingesta", "", "> Datos transcritos del Anexo A del PDF recibido, única fuente del equipo; las anomalías y la incertidumbre temporal se conservan en este informe.", ""]
     summary =
       [ "## Resumen"
       , ""
@@ -150,6 +151,7 @@ renderReportWithQueries events queries = T.unlines (header <> summary <> timelin
       , "- Evidencia: " <> listOrNone (evidenceIds query)
       , "- Supuestos: " <> listOrNone (assumptions query)
       , "- Límites: " <> listOrNone (limitations query)
+      , ""
       ]
     renderEvent event =
       "| " <> maybe "sin hora" formatUtc (occurredAtUtc event)
@@ -160,7 +162,7 @@ renderReportWithQueries events queries = T.unlines (header <> summary <> timelin
         <> " | " <> escapeCell (T.intercalate "; " [k <> "=" <> v | (k, v) <- Map.toAscList (content event)])
         <> " |"
     renderDiagnostics event =
-      ("- **" <> eventId event <> "** (" <> sourceId event <> ":" <> sourceRecordId event <> "):")
+      ("- **" <> eventId event <> "** (" <> sourceId event <> ":" <> sourceRecordId event <> "): ")
         : map (\d -> "  - " <> diagnosticCode d <> ": " <> diagnosticMessage d) (diagnostics event)
     escapeCell = T.replace "|" "\\|" . T.replace "\n" " "
     listOrNone [] = "ninguno declarado"
@@ -184,7 +186,16 @@ renderJsonl = T.unlines . map encodeEvent . orderTimeline
         <> field "content" (jsonObject (content event)) <> ","
         <> field "validation_status" (jsonString (statusName (validationStatus event))) <> ","
         <> field "diagnostics" (jsonArray (map encodeDiagnostic (diagnostics event))) <> ","
-        <> field "provenance" ("{\"file\":" <> jsonString (sourceId event) <> ",\"sha256\":" <> maybe "null" jsonString (provenanceSha256 event) <> ",\"parser_version\":\"0.1.0\",\"location\":" <> jsonString (sourceRecordId event) <> "}") <> ","
+        <> field "provenance" ("{\"file\":" <> jsonString (sourceId event) <> ",\"sha256\":" <> maybe "null" jsonString (sourceSha256 event) <> ",\"parser_version\":\"0.2.0\",\"location\":" <> jsonString (sourceRecordId event) <> "}") <> ","
+        <> field "id" (jsonString (eventId event)) <> ","
+        <> "\"timestamp_epoch\":" <> maybe "null" (T.pack . show . (floor :: POSIXTime -> Integer) . utcTimeToPOSIXSeconds) (occurredAtUtc event) <> ","
+        <> field "raw_timestamp" (maybe "null" jsonString (timeOriginal event)) <> ","
+        <> field "time_certainty" (jsonString (timeCertainty event)) <> ","
+        <> field "type" (jsonString (prologType event)) <> ","
+        <> field "original_record_id" (jsonString (eventId event)) <> ","
+        <> field "problem" (case diagnostics event of [] -> "null"; first : _ -> jsonString (diagnosticMessage first)) <> ","
+        <> field "related_refs" (jsonArray (map jsonString (relatedRefs event))) <> ","
+        <> field "payload" (payloadJson event) <> ","
         <> field "ingested_at_utc" (maybe "null" (jsonString . formatUtc) (ingestedAtUtc event)) <> ","
         <> field "schema_version" (jsonString "1") <> ","
         <> field "correction_of" "null"
@@ -193,6 +204,44 @@ renderJsonl = T.unlines . map encodeEvent . orderTimeline
     field name value = jsonString name <> ":" <> value
     jsonObject fields = "{" <> T.intercalate "," [jsonString key <> ":" <> jsonString value | (key, value) <- Map.toAscList fields] <> "}"
     jsonArray values = "[" <> T.intercalate "," values <> "]"
+    jsonAnyObject fields = "{" <> T.intercalate "," [jsonString key <> ":" <> value | (key, value) <- fields] <> "}"
+    payloadJson event = jsonAnyObject (payloadFields event)
+    payloadFields event = case eventType event of
+      CardRead ->
+        [ ("card_id", textValue "card_id")
+        , ("door_id", textValue "reader_id")
+        , ("module_id", textValue "hacia")
+        , ("direction", jsonString "enter")
+        , ("access_result", jsonString (case Map.lookup "resultado" (content event) of Just "OK" -> "granted"; Just "DENEGADO" -> "denied"; _ -> "unknown"))
+        ]
+      PresenceReading ->
+        [ ("module_id", textValue "module")
+        , ("count", case Map.lookup "count" (content event) >>= readInteger of Just count -> T.pack (show count); Nothing -> "null")
+        ]
+      TemperatureReading ->
+        [ ("module_id", textValue "module")
+        , ("temp_c", textValue "temp_c")
+        ]
+      _ -> [(key, jsonString value) | (key, value) <- Map.toAscList (content event)]
+      where textValue key = maybe "null" jsonString (Map.lookup key (content event))
+    readInteger value = case reads (T.unpack value) of [(number, "")] -> Just (number :: Integer); _ -> Nothing
+    timeCertainty event = case (eventType event, occurredAtUtc event) of
+      (CardRead, Just _) -> "exact"
+      (EnergyReading, Just _) -> "exact"
+      (TemperatureReading, Just _) -> "exact"
+      (_, Just _) -> "approximate"
+      _ -> "unresolved"
+    prologType event = case eventType event of
+      CardRead -> "card_access"
+      PresenceReading -> "presence_count"
+      TemperatureReading -> "temperature_reading"
+      RadioMessage -> "radio_message"
+      EnergyReading -> "energy_reading"
+      LogEntry -> "log_entry"
+      ReferenceRecord -> "reference_record"
+      UnknownEvent -> "unknown"
+    relatedRefs event =
+      [value | key <- ["card_id", "reader_id", "module", "hacia", "canonical_person_id"], Just value <- [Map.lookup key (content event)]]
     jsonString value = "\"" <> T.concatMap escape value <> "\""
     escape '"' = "\\\""
     escape '\\' = "\\\\"

@@ -1,0 +1,164 @@
+{
+  "case_id": "HALLEY7-DEMO-NO-REAL",
+  "topology_complete": true,
+  "exclusive_location": true,
+  "card_exclusive": true,
+  "modules": [
+    "COM",
+    "DOR",
+    "LAB-A",
+    "LAB_B",
+    "GEN",
+    "RAD",
+    "ALM",
+    "EXT"
+  ],
+  "passages": [
+    {
+      "from": "COM",
+      "to": "DOR",
+      "minutes": 2,
+      "evidence_id": "demo-passage-01"
+    },
+    {
+      "from": "DOR",
+      "to": "LAB-A",
+      "minutes": 2,
+      "evidence_id": "demo-passage-02"
+    },
+    {
+      "from": "LAB-A",
+      "to": "LAB-B",
+      "minutes": 2,
+      "evidence_id": "demo-passage-03"
+    },
+    {
+      "from": "LAB-B",
+      "to": "GEN",
+      "minutes": 2,
+      "evidence_id": "demo-passage-04"
+    },
+    {
+      "from": "GEN",
+      "to": "RAD",
+      "minutes": 2,
+      "evidence_id": "demo-passage-05"
+    },
+    {
+      "from": "RAD",
+      "to": "COM",
+      "minutes": 2,
+      "evidence_id": "demo-passage-06"
+    },
+    {
+      "from": "GEN",
+      "to": "ALM",
+      "minutes": 2,
+      "evidence_id": "demo-passage-07"
+    },
+    {
+      "from": "ALM",
+      "to": "EXT",
+      "minutes": 2,
+      "evidence_id": "demo-passage-08"
+    }
+  ],
+  "doors": [
+    {
+      "id": "P1",
+      "type": "normal",
+      "reader": "no_reader",
+      "internal": true,
+      "evidence_id": "demo-door-p1"
+    },
+    {
+      "id": "P6",
+      "type": "normal",
+      "reader": "no_reader",
+      "internal": true,
+      "evidence_id": "demo-door-p6"
+    },
+    {
+      "id": "P8",
+      "type": "emergency",
+      "reader": "reader",
+      "internal": true,
+      "emergency_lever": true,
+      "evidence_id": "demo-door-p8"
+    }
+  ],
+  "card_holders": [
+    {
+      "card_id": "card-demo-01",
+      "person_id": "researcher-demo-01",
+      "evidence_id": "demo-holder-01"
+    }
+  ],
+  "card_permissions": [
+    {
+      "card_id": "card-demo-01",
+      "module_id": "LAB-A",
+      "from_epoch": 1000,
+      "to_epoch": 2000,
+      "evidence_id": "demo-permission-01"
+    }
+  ],
+  "power_cuts": [
+    {
+      "from_epoch": 1500,
+      "to_epoch": 1600,
+      "evidence_id": "demo-power-cut-01"
+    }
+  ],
+  "events": [
+    {
+      "id": "demo-observation-01",
+      "type": "person_observation",
+      "timestamp_epoch": 1200,
+      "time_certainty": "exact",
+      "validation_status": "valid",
+      "payload": {
+        "person_id": "researcher-demo-01",
+        "module_id": "LAB-A"
+      }
+    },
+    {
+      "id": "demo-access-01",
+      "type": "card_access",
+      "timestamp_epoch": 1250,
+      "time_certainty": "exact",
+      "validation_status": "valid",
+      "payload": {
+        "card_id": "card-demo-01",
+        "door_id": "P2",
+        "module_id": "LAB-A",
+        "direction": "enter",
+        "access_result": "granted"
+      }
+    },
+    {
+      "id": "demo-presence-01",
+      "type": "presence_count",
+      "timestamp_epoch": 1250,
+      "time_certainty": "exact",
+      "validation_status": "valid",
+      "payload": {
+        "module_id": "LAB-A",
+        "count": 3
+      }
+    },
+    {
+      "id": "demo-clock-ambiguous",
+      "type": "card_access",
+      "timestamp_epoch": null,
+      "time_certainty": "unresolved",
+      "validation_status": "ambiguous",
+      "payload": {
+        "card_id": "card-demo-02",
+        "door_id": "P3",
+        "module_id": "LAB-B",
+        "direction": "enter"
+      }
+    }
+  ]
+}

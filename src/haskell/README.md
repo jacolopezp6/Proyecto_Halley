@@ -1,38 +1,24 @@
-# Componente de Persona 1 — Halley-7
+# Componente Haskell — Halley-7
 
-Componente Haskell para integrar fuentes del caso, conservar procedencia, construir la línea de tiempo y generar el informe C6.
+Integra seis fuentes y dos referencias, preserva el texto recibido por fila, registra procedencia SHA-256, produce anomalías y genera una línea temporal e informe Markdown. El contrato JSONL de salida alimenta `scripts/build_case.py` para crear el snapshot consultable por Prolog.
 
-## Datos
+## Ejecución en Windows
 
-`tests/fixtures/member1-demo/` contiene ocho fixtures sintéticos creados para demostrar el flujo. No son evidencia oficial ni datos recibidos del equipo. Se mantienen separados de `data/raw/` y `data/reference/`, reservados para los archivos entregados por el curso.
-
-Los parsers implementan los formatos y columnas de esos fixtures. Deben ajustarse a las fuentes auténticas antes de usar el informe para el caso.
-
-## Ejecución
-
-Con GHC instalado, desde la raíz del repositorio:
+Desde esta carpeta:
 
 ```powershell
-.\src\haskell\run.ps1
+.\run.ps1 ..\..\data ..\..\data\live\report.md ..\..\data\live\normalized-events.jsonl
+.\test.ps1
 ```
 
-En Linux/macOS, usa `./src/haskell/run.sh`. Los argumentos opcionales son directorio de datos, ruta del informe, ruta de eventos JSONL y ruta de respuestas JSONL, relativos a la raíz del repositorio. Por defecto se leen los fixtures sintéticos, incluida una respuesta sintética, y las salidas se escriben en `src/haskell/.build/output/`. Los ejemplos versionados en `docs/member1/` son estáticos. Para omitir respuestas en PowerShell, pasa una cadena vacía como cuarto argumento.
+Para utilizar los fixtures sintéticos internos, ejecuta simplemente `.\run.ps1`; el directorio predeterminado es `data/demo`.
 
-Para ejecutar las verificaciones del núcleo, usa `./src/haskell/test.ps1` en Windows o `./src/haskell/test.sh` en Linux/macOS. También se puede usar `cabal test` desde `src/haskell`.
+## Datos reales transcritos
 
-## Estructura
+Se adaptaron parsers para los encabezados/formatos vistos en el Anexo A: CSV con separador semicolon donde corresponde, tiempos aproximados conservados como inciertos, energía JSON anidada, alias de radio, épocas Unix y registros corruptos/duplicados sin descartarlos. Las rutas se generan para el contrato Prolog. Los archivos de `data/raw` y `data/reference` son transcripciones de los ocho conjuntos de datos del Anexo A, la única fuente disponible para este equipo; el proyecto los usa como datos de entrada y conserva esa procedencia.
 
-- `src/Halley/Event.hs`: tipos algebraicos y transformaciones puras para UTC, ordenamiento, JSONL e informe.
-- `src/Halley/Ingest.hs`: lectura de CSV (incluidas filas CRLF), texto delimitado y JSON de energía; diagnósticos, duplicados, conflictos y alias. Calcula SHA-256 de los bytes originales antes de decodificar UTF-8.
-- `app/Main.hs`: entrada/salida del componente.
-- `../../tests/fixtures/member1-demo/`: datos sintéticos repetibles.
-- `../../tests/haskell/`: verificaciones del componente.
-- `../../docs/member1/`: decisiones, contrato, casos e informes de demostración.
+El componente no infiere identidades desde conteos de presencia ni completa precisión temporal ausente. `data/live/events.jsonl`, cuando existe, se incorpora como spool durable de Java y el informe indica su procedencia. Un registro inválido queda reportado en lugar de desaparecer.
 
-El informe incorpora respuestas en `QueryAnswer`, con nivel de certeza, evidencia, supuestos, límites y versión del conjunto de datos. El CLI puede leer respuestas JSONL que cumplan `docs/member1/query-response.schema.json`; rechaza niveles de certeza fuera del contrato. Conectar Prolog en vivo para producir ese archivo depende del protocolo acordado por el equipo.
+## Pruebas y artefactos
 
-## Pendientes de integración real
-
-Esta versión conserva procedencia por archivo, hash y fila/línea, pero todavía no persiste en la base compartida. La generación de respuestas de Prolog tampoco está conectada a la CLI. Hay que ratificar el contrato con el equipo y adaptar los parsers a los archivos originales.
-
-Este paquete cubre el componente de Persona 1; no implementa las capacidades Prolog, Java o Smalltalk de los otros integrantes.
+`test.ps1` compila el paquete con advertencias como errores y ejecuta sus comprobaciones con fixtures, incluido el vector SHA-256 conocido y el mapeo al contrato Prolog. `run.ps1` genera el informe y JSONL en las rutas indicadas. La integración de respuestas Prolog queda a cargo del cliente Smalltalk, que conserva la respuesta completa, IDs de evidencia, supuestos y versión consultada.

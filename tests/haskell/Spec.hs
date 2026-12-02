@@ -70,7 +70,7 @@ main = do
   check "query response rejects undeclared properties" (case invalidFields of Left _ -> True; Right _ -> False)
   emptyQueryId <- loadQueryAnswers "../../tests/fixtures/member1-demo/queries-empty-id.jsonl"
   check "query response requires non-empty query ID" (case emptyQueryId of Left _ -> True; Right _ -> False)
-  putStrLn "All member 1 checks passed."
+  putStrLn "All Halley-7 Haskell checks passed."
 
 check :: String -> Bool -> IO ()
 check label condition = unless condition $ do

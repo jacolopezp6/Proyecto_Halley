@@ -2,5 +2,5 @@
 set -eu
 cd "$(dirname "$0")"
 mkdir -p .build/test
-ghc -Wall -Wcompat -Werror -isrc -outputdir .build/test ../../tests/haskell/Spec.hs -o .build/test/member1-tests
-./.build/test/member1-tests
+ghc -Wall -Wcompat -Werror -isrc -itest -outputdir .build/test test/Spec.hs -o .build/test/halley7-tests
+./.build/test/halley7-tests

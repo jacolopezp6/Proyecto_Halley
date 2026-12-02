@@ -1,9 +1,9 @@
 cabal-version:      3.0
-name:               halley-member1
+name:               halley7
 version:            0.1.0.0
 build-type:         Simple
 
-executable halley-member1
+executable halley7
   main-is:          Main.hs
   hs-source-dirs:   app, src
   other-modules:    Halley.Event, Halley.Ingest, Halley.Sha256
@@ -13,15 +13,14 @@ executable halley-member1
       base >=4.18 && <5
     , bytestring
     , containers
-    , filepath
     , parsec
     , text
     , time
 
-test-suite member1-tests
+test-suite halley7-tests
   type:             exitcode-stdio-1.0
   main-is:          Spec.hs
-  hs-source-dirs:   ../../tests/haskell, src
+  hs-source-dirs:   test, src
   other-modules:    Halley.Event, Halley.Ingest, Halley.Sha256
   default-language: GHC2021
   ghc-options:      -Wall -Wcompat -Werror
@@ -29,7 +28,6 @@ test-suite member1-tests
       base >=4.18 && <5
     , bytestring
     , containers
-    , filepath
     , parsec
     , text
     , time

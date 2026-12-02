@@ -1,0 +1,1141 @@
+{
+  "case_id": "Halley-7",
+  "dataset_version": "sha256:438d6941a56a26eef34812b8d5afd6b0bac5770fd57fc0b0a293592b9af2ea81",
+  "evidence_view": "original",
+  "source_note": "Datos de entrada transcritos del Anexo A del PDF, única fuente disponible para este proyecto.",
+  "time_standard": "UTC",
+  "topology_complete": true,
+  "exclusive_location": false,
+  "card_exclusive": false,
+  "permission_time_assumption": "personal.csv no fija vigencias; el rango entero representa solo el permiso estático indicado, no prueba posesión de la tarjeta.",
+  "modules": [
+    "ALM",
+    "COM",
+    "DOR",
+    "EXT",
+    "GEN",
+    "LAB-A",
+    "LAB-B",
+    "RAD"
+  ],
+  "passages": [
+    {
+      "from": "COM",
+      "to": "DOR",
+      "minutes": 2,
+      "evidence_id": "estacion.csv#2"
+    },
+    {
+      "from": "DOR",
+      "to": "LAB-A",
+      "minutes": 2,
+      "evidence_id": "estacion.csv#3"
+    },
+    {
+      "from": "LAB-A",
+      "to": "LAB-B",
+      "minutes": 2,
+      "evidence_id": "estacion.csv#4"
+    },
+    {
+      "from": "LAB-B",
+      "to": "GEN",
+      "minutes": 2,
+      "evidence_id": "estacion.csv#5"
+    },
+    {
+      "from": "GEN",
+      "to": "RAD",
+      "minutes": 2,
+      "evidence_id": "estacion.csv#6"
+    },
+    {
+      "from": "RAD",
+      "to": "COM",
+      "minutes": 2,
+      "evidence_id": "estacion.csv#7"
+    },
+    {
+      "from": "GEN",
+      "to": "ALM",
+      "minutes": 2,
+      "evidence_id": "estacion.csv#8"
+    },
+    {
+      "from": "ALM",
+      "to": "EXT",
+      "minutes": 2,
+      "evidence_id": "estacion.csv#9"
+    }
+  ],
+  "doors": [
+    {
+      "id": "P1",
+      "type": "normal",
+      "reader": "no_reader",
+      "internal": true,
+      "emergency_lever": false,
+      "evidence_id": "estacion.csv#2"
+    },
+    {
+      "id": "P2",
+      "type": "normal",
+      "reader": "reader",
+      "internal": true,
+      "emergency_lever": false,
+      "evidence_id": "estacion.csv#3"
+    },
+    {
+      "id": "P3",
+      "type": "normal",
+      "reader": "reader",
+      "internal": true,
+      "emergency_lever": false,
+      "evidence_id": "estacion.csv#4"
+    },
+    {
+      "id": "P4",
+      "type": "normal",
+      "reader": "reader",
+      "internal": true,
+      "emergency_lever": false,
+      "evidence_id": "estacion.csv#5"
+    },
+    {
+      "id": "P5",
+      "type": "normal",
+      "reader": "reader",
+      "internal": true,
+      "emergency_lever": false,
+      "evidence_id": "estacion.csv#6"
+    },
+    {
+      "id": "P6",
+      "type": "normal",
+      "reader": "no_reader",
+      "internal": true,
+      "emergency_lever": false,
+      "evidence_id": "estacion.csv#7"
+    },
+    {
+      "id": "P7",
+      "type": "normal",
+      "reader": "reader",
+      "internal": true,
+      "emergency_lever": false,
+      "evidence_id": "estacion.csv#8"
+    },
+    {
+      "id": "P8",
+      "type": "emergency",
+      "reader": "reader",
+      "internal": false,
+      "emergency_lever": true,
+      "evidence_id": "estacion.csv#9"
+    }
+  ],
+  "card_holders": [
+    {
+      "card_id": "JS-01",
+      "person_id": "JS-01",
+      "evidence_id": "personal.csv#2"
+    },
+    {
+      "card_id": "DV-02",
+      "person_id": "DV-02",
+      "evidence_id": "personal.csv#3"
+    },
+    {
+      "card_id": "MR-03",
+      "person_id": "MR-03",
+      "evidence_id": "personal.csv#4"
+    },
+    {
+      "card_id": "LP-04",
+      "person_id": "LP-04",
+      "evidence_id": "personal.csv#5"
+    },
+    {
+      "card_id": "AK-05",
+      "person_id": "AK-05",
+      "evidence_id": "personal.csv#6"
+    },
+    {
+      "card_id": "IV-07",
+      "person_id": "IV-07",
+      "evidence_id": "personal.csv#7"
+    }
+  ],
+  "card_permissions": [
+    {
+      "card_id": "JS-01",
+      "module_id": "DOR",
+      "from_epoch": 0,
+      "to_epoch": 253402300799,
+      "door_id": "P2",
+      "evidence_id": "personal.csv#2"
+    },
+    {
+      "card_id": "JS-01",
+      "module_id": "LAB-A",
+      "from_epoch": 0,
+      "to_epoch": 253402300799,
+      "door_id": "P2",
+      "evidence_id": "personal.csv#2"
+    },
+    {
+      "card_id": "JS-01",
+      "module_id": "LAB-A",
+      "from_epoch": 0,
+      "to_epoch": 253402300799,
+      "door_id": "P3",
+      "evidence_id": "personal.csv#2"
+    },
+    {
+      "card_id": "JS-01",
+      "module_id": "LAB-B",
+      "from_epoch": 0,
+      "to_epoch": 253402300799,
+      "door_id": "P3",
+      "evidence_id": "personal.csv#2"
+    },
+    {
+      "card_id": "JS-01",
+      "module_id": "LAB-B",
+      "from_epoch": 0,
+      "to_epoch": 253402300799,
+      "door_id": "P4",
+      "evidence_id": "personal.csv#2"
+    },
+    {
+      "card_id": "JS-01",
+      "module_id": "GEN",
+      "from_epoch": 0,
+      "to_epoch": 253402300799,
+      "door_id": "P4",
+      "evidence_id": "personal.csv#2"
+    },
+    {
+      "card_id": "JS-01",
+      "module_id": "GEN",
+      "from_epoch": 0,
+      "to_epoch": 253402300799,
+      "door_id": "P5",
+      "evidence_id": "personal.csv#2"
+    },
+    {
+      "card_id": "JS-01",
+      "module_id": "RAD",
+      "from_epoch": 0,
+      "to_epoch": 253402300799,
+      "door_id": "P5",
+      "evidence_id": "personal.csv#2"
+    },
+    {
+      "card_id": "JS-01",
+      "module_id": "GEN",
+      "from_epoch": 0,
+      "to_epoch": 253402300799,
+      "door_id": "P7",
+      "evidence_id": "personal.csv#2"
+    },
+    {
+      "card_id": "JS-01",
+      "module_id": "ALM",
+      "from_epoch": 0,
+      "to_epoch": 253402300799,
+      "door_id": "P7",
+      "evidence_id": "personal.csv#2"
+    },
+    {
+      "card_id": "JS-01",
+      "module_id": "ALM",
+      "from_epoch": 0,
+      "to_epoch": 253402300799,
+      "door_id": "P8",
+      "evidence_id": "personal.csv#2"
+    },
+    {
+      "card_id": "JS-01",
+      "module_id": "EXT",
+      "from_epoch": 0,
+      "to_epoch": 253402300799,
+      "door_id": "P8",
+      "evidence_id": "personal.csv#2"
+    },
+    {
+      "card_id": "DV-02",
+      "module_id": "DOR",
+      "from_epoch": 0,
+      "to_epoch": 253402300799,
+      "door_id": "P2",
+      "evidence_id": "personal.csv#3"
+    },
+    {
+      "card_id": "DV-02",
+      "module_id": "LAB-A",
+      "from_epoch": 0,
+      "to_epoch": 253402300799,
+      "door_id": "P2",
+      "evidence_id": "personal.csv#3"
+    },
+    {
+      "card_id": "DV-02",
+      "module_id": "LAB-A",
+      "from_epoch": 0,
+      "to_epoch": 253402300799,
+      "door_id": "P3",
+      "evidence_id": "personal.csv#3"
+    },
+    {
+      "card_id": "DV-02",
+      "module_id": "LAB-B",
+      "from_epoch": 0,
+      "to_epoch": 253402300799,
+      "door_id": "P3",
+      "evidence_id": "personal.csv#3"
+    },
+    {
+      "card_id": "DV-02",
+      "module_id": "LAB-B",
+      "from_epoch": 0,
+      "to_epoch": 253402300799,
+      "door_id": "P4",
+      "evidence_id": "personal.csv#3"
+    },
+    {
+      "card_id": "DV-02",
+      "module_id": "GEN",
+      "from_epoch": 0,
+      "to_epoch": 253402300799,
+      "door_id": "P4",
+      "evidence_id": "personal.csv#3"
+    },
+    {
+      "card_id": "DV-02",
+      "module_id": "GEN",
+      "from_epoch": 0,
+      "to_epoch": 253402300799,
+      "door_id": "P5",
+      "evidence_id": "personal.csv#3"
+    },
+    {
+      "card_id": "DV-02",
+      "module_id": "RAD",
+      "from_epoch": 0,
+      "to_epoch": 253402300799,
+      "door_id": "P5",
+      "evidence_id": "personal.csv#3"
+    },
+    {
+      "card_id": "DV-02",
+      "module_id": "GEN",
+      "from_epoch": 0,
+      "to_epoch": 253402300799,
+      "door_id": "P7",
+      "evidence_id": "personal.csv#3"
+    },
+    {
+      "card_id": "DV-02",
+      "module_id": "ALM",
+      "from_epoch": 0,
+      "to_epoch": 253402300799,
+      "door_id": "P7",
+      "evidence_id": "personal.csv#3"
+    },
+    {
+      "card_id": "MR-03",
+      "module_id": "DOR",
+      "from_epoch": 0,
+      "to_epoch": 253402300799,
+      "door_id": "P2",
+      "evidence_id": "personal.csv#4"
+    },
+    {
+      "card_id": "MR-03",
+      "module_id": "LAB-A",
+      "from_epoch": 0,
+      "to_epoch": 253402300799,
+      "door_id": "P2",
+      "evidence_id": "personal.csv#4"
+    },
+    {
+      "card_id": "MR-03",
+      "module_id": "LAB-B",
+      "from_epoch": 0,
+      "to_epoch": 253402300799,
+      "door_id": "P4",
+      "evidence_id": "personal.csv#4"
+    },
+    {
+      "card_id": "MR-03",
+      "module_id": "GEN",
+      "from_epoch": 0,
+      "to_epoch": 253402300799,
+      "door_id": "P4",
+      "evidence_id": "personal.csv#4"
+    },
+    {
+      "card_id": "MR-03",
+      "module_id": "GEN",
+      "from_epoch": 0,
+      "to_epoch": 253402300799,
+      "door_id": "P5",
+      "evidence_id": "personal.csv#4"
+    },
+    {
+      "card_id": "MR-03",
+      "module_id": "RAD",
+      "from_epoch": 0,
+      "to_epoch": 253402300799,
+      "door_id": "P5",
+      "evidence_id": "personal.csv#4"
+    },
+    {
+      "card_id": "MR-03",
+      "module_id": "GEN",
+      "from_epoch": 0,
+      "to_epoch": 253402300799,
+      "door_id": "P7",
+      "evidence_id": "personal.csv#4"
+    },
+    {
+      "card_id": "MR-03",
+      "module_id": "ALM",
+      "from_epoch": 0,
+      "to_epoch": 253402300799,
+      "door_id": "P7",
+      "evidence_id": "personal.csv#4"
+    },
+    {
+      "card_id": "LP-04",
+      "module_id": "DOR",
+      "from_epoch": 0,
+      "to_epoch": 253402300799,
+      "door_id": "P2",
+      "evidence_id": "personal.csv#5"
+    },
+    {
+      "card_id": "LP-04",
+      "module_id": "LAB-A",
+      "from_epoch": 0,
+      "to_epoch": 253402300799,
+      "door_id": "P2",
+      "evidence_id": "personal.csv#5"
+    },
+    {
+      "card_id": "LP-04",
+      "module_id": "GEN",
+      "from_epoch": 0,
+      "to_epoch": 253402300799,
+      "door_id": "P5",
+      "evidence_id": "personal.csv#5"
+    },
+    {
+      "card_id": "LP-04",
+      "module_id": "RAD",
+      "from_epoch": 0,
+      "to_epoch": 253402300799,
+      "door_id": "P5",
+      "evidence_id": "personal.csv#5"
+    },
+    {
+      "card_id": "LP-04",
+      "module_id": "GEN",
+      "from_epoch": 0,
+      "to_epoch": 253402300799,
+      "door_id": "P7",
+      "evidence_id": "personal.csv#5"
+    },
+    {
+      "card_id": "LP-04",
+      "module_id": "ALM",
+      "from_epoch": 0,
+      "to_epoch": 253402300799,
+      "door_id": "P7",
+      "evidence_id": "personal.csv#5"
+    },
+    {
+      "card_id": "AK-05",
+      "module_id": "DOR",
+      "from_epoch": 0,
+      "to_epoch": 253402300799,
+      "door_id": "P2",
+      "evidence_id": "personal.csv#6"
+    },
+    {
+      "card_id": "AK-05",
+      "module_id": "LAB-A",
+      "from_epoch": 0,
+      "to_epoch": 253402300799,
+      "door_id": "P2",
+      "evidence_id": "personal.csv#6"
+    },
+    {
+      "card_id": "AK-05",
+      "module_id": "LAB-A",
+      "from_epoch": 0,
+      "to_epoch": 253402300799,
+      "door_id": "P3",
+      "evidence_id": "personal.csv#6"
+    },
+    {
+      "card_id": "AK-05",
+      "module_id": "LAB-B",
+      "from_epoch": 0,
+      "to_epoch": 253402300799,
+      "door_id": "P3",
+      "evidence_id": "personal.csv#6"
+    },
+    {
+      "card_id": "IV-07",
+      "module_id": "DOR",
+      "from_epoch": 0,
+      "to_epoch": 253402300799,
+      "door_id": "P2",
+      "evidence_id": "personal.csv#7"
+    },
+    {
+      "card_id": "IV-07",
+      "module_id": "LAB-A",
+      "from_epoch": 0,
+      "to_epoch": 253402300799,
+      "door_id": "P2",
+      "evidence_id": "personal.csv#7"
+    },
+    {
+      "card_id": "IV-07",
+      "module_id": "LAB-A",
+      "from_epoch": 0,
+      "to_epoch": 253402300799,
+      "door_id": "P3",
+      "evidence_id": "personal.csv#7"
+    },
+    {
+      "card_id": "IV-07",
+      "module_id": "LAB-B",
+      "from_epoch": 0,
+      "to_epoch": 253402300799,
+      "door_id": "P3",
+      "evidence_id": "personal.csv#7"
+    },
+    {
+      "card_id": "IV-07",
+      "module_id": "LAB-B",
+      "from_epoch": 0,
+      "to_epoch": 253402300799,
+      "door_id": "P4",
+      "evidence_id": "personal.csv#7"
+    },
+    {
+      "card_id": "IV-07",
+      "module_id": "GEN",
+      "from_epoch": 0,
+      "to_epoch": 253402300799,
+      "door_id": "P4",
+      "evidence_id": "personal.csv#7"
+    }
+  ],
+  "power_cuts": [
+    {
+      "from_epoch": 2254786800,
+      "to_epoch": 2254788900,
+      "affected_modules": [
+        "COM",
+        "DOR",
+        "LAB-A",
+        "LAB-B",
+        "GEN",
+        "ALM"
+      ],
+      "evidence_id": "energia.json#2",
+      "restoration_evidence_id": "energia.json#3"
+    }
+  ],
+  "events": [
+    {
+      "event_id": "tarjetas.csv#2",
+      "occurred_at_utc": "2041-06-14T00:12:04Z",
+      "time_original": "2041-06-14T00:12:04",
+      "source_id": "tarjetas.csv",
+      "source_record_id": "line:2",
+      "record_original": "2041-06-14T00:12:04,IV-07,P2,DOR,LAB-A,OK",
+      "event_type": "card_read",
+      "content": {
+        "canonical_person_id": "IV-07",
+        "card_id": "IV-07",
+        "desde": "DOR",
+        "fecha_hora": "2041-06-14T00:12:04",
+        "hacia": "LAB-A",
+        "identity_as_recorded": "IV-07",
+        "puerta": "P2",
+        "reader_id": "P2",
+        "resultado": "OK",
+        "tarjeta": "IV-07",
+        "timestamp_utc": "2041-06-14T00:12:04Z"
+      },
+      "validation_status": "valid",
+      "diagnostics": [],
+      "provenance": {
+        "file": "tarjetas.csv",
+        "sha256": "cc345ed2ef4e66b7efeaff55c14305040b2d0e4670b09beea61058ee05a04a5e",
+        "parser_version": "0.2.0",
+        "location": "line:2"
+      },
+      "id": "tarjetas.csv#2",
+      "timestamp_epoch": 2254781524,
+      "raw_timestamp": "2041-06-14T00:12:04",
+      "time_certainty": "exact",
+      "type": "card_access",
+      "original_record_id": "tarjetas.csv#2",
+      "problem": null,
+      "related_refs": [
+        "IV-07",
+        "P2",
+        "LAB-A",
+        "IV-07"
+      ],
+      "payload": {
+        "card_id": "IV-07",
+        "door_id": "P2",
+        "module_id": "LAB-A",
+        "direction": "enter",
+        "access_result": "granted"
+      },
+      "ingested_at_utc": "2026-12-02T18:01:40Z",
+      "schema_version": "1",
+      "correction_of": null
+    },
+    {
+      "event_id": "tarjetas.csv#3",
+      "occurred_at_utc": "2041-06-14T00:30:41Z",
+      "time_original": "2041-06-14T00:30:41",
+      "source_id": "tarjetas.csv",
+      "source_record_id": "line:3",
+      "record_original": "2041-06-14T00:30:41,IV-07,P3,LAB-A,LAB-B,OK",
+      "event_type": "card_read",
+      "content": {
+        "canonical_person_id": "IV-07",
+        "card_id": "IV-07",
+        "desde": "LAB-A",
+        "fecha_hora": "2041-06-14T00:30:41",
+        "hacia": "LAB-B",
+        "identity_as_recorded": "IV-07",
+        "puerta": "P3",
+        "reader_id": "P3",
+        "resultado": "OK",
+        "tarjeta": "IV-07",
+        "timestamp_utc": "2041-06-14T00:30:41Z"
+      },
+      "validation_status": "valid",
+      "diagnostics": [],
+      "provenance": {
+        "file": "tarjetas.csv",
+        "sha256": "cc345ed2ef4e66b7efeaff55c14305040b2d0e4670b09beea61058ee05a04a5e",
+        "parser_version": "0.2.0",
+        "location": "line:3"
+      },
+      "id": "tarjetas.csv#3",
+      "timestamp_epoch": 2254782641,
+      "raw_timestamp": "2041-06-14T00:30:41",
+      "time_certainty": "exact",
+      "type": "card_access",
+      "original_record_id": "tarjetas.csv#3",
+      "problem": null,
+      "related_refs": [
+        "IV-07",
+        "P3",
+        "LAB-B",
+        "IV-07"
+      ],
+      "payload": {
+        "card_id": "IV-07",
+        "door_id": "P3",
+        "module_id": "LAB-B",
+        "direction": "enter",
+        "access_result": "granted"
+      },
+      "ingested_at_utc": "2026-12-02T18:01:40Z",
+      "schema_version": "1",
+      "correction_of": null
+    },
+    {
+      "event_id": "tarjetas.csv#4",
+      "occurred_at_utc": "2041-06-14T01:08:15Z",
+      "time_original": "2041-06-14T01:08:15",
+      "source_id": "tarjetas.csv",
+      "source_record_id": "line:4",
+      "record_original": "2041-06-14T01:08:15,MR-03,P5,RAD,GEN,OK",
+      "event_type": "card_read",
+      "content": {
+        "canonical_person_id": "MR-03",
+        "card_id": "MR-03",
+        "desde": "RAD",
+        "fecha_hora": "2041-06-14T01:08:15",
+        "hacia": "GEN",
+        "identity_as_recorded": "MR-03",
+        "puerta": "P5",
+        "reader_id": "P5",
+        "resultado": "OK",
+        "tarjeta": "MR-03",
+        "timestamp_utc": "2041-06-14T01:08:15Z"
+      },
+      "validation_status": "valid",
+      "diagnostics": [],
+      "provenance": {
+        "file": "tarjetas.csv",
+        "sha256": "cc345ed2ef4e66b7efeaff55c14305040b2d0e4670b09beea61058ee05a04a5e",
+        "parser_version": "0.2.0",
+        "location": "line:4"
+      },
+      "id": "tarjetas.csv#4",
+      "timestamp_epoch": 2254784895,
+      "raw_timestamp": "2041-06-14T01:08:15",
+      "time_certainty": "exact",
+      "type": "card_access",
+      "original_record_id": "tarjetas.csv#4",
+      "problem": null,
+      "related_refs": [
+        "MR-03",
+        "P5",
+        "GEN",
+        "MR-03"
+      ],
+      "payload": {
+        "card_id": "MR-03",
+        "door_id": "P5",
+        "module_id": "GEN",
+        "direction": "enter",
+        "access_result": "granted"
+      },
+      "ingested_at_utc": "2026-12-02T18:01:40Z",
+      "schema_version": "1",
+      "correction_of": null
+    },
+    {
+      "event_id": "tarjetas.csv#5",
+      "occurred_at_utc": "2041-06-14T01:20:33Z",
+      "time_original": "2041-06-14T01:20:33",
+      "source_id": "tarjetas.csv",
+      "source_record_id": "line:5",
+      "record_original": "2041-06-14T01:20:33,IV-07,P4,LAB-B,GEN,OK",
+      "event_type": "card_read",
+      "content": {
+        "canonical_person_id": "IV-07",
+        "card_id": "IV-07",
+        "desde": "LAB-B",
+        "fecha_hora": "2041-06-14T01:20:33",
+        "hacia": "GEN",
+        "identity_as_recorded": "IV-07",
+        "puerta": "P4",
+        "reader_id": "P4",
+        "resultado": "OK",
+        "tarjeta": "IV-07",
+        "timestamp_utc": "2041-06-14T01:20:33Z"
+      },
+      "validation_status": "valid",
+      "diagnostics": [],
+      "provenance": {
+        "file": "tarjetas.csv",
+        "sha256": "cc345ed2ef4e66b7efeaff55c14305040b2d0e4670b09beea61058ee05a04a5e",
+        "parser_version": "0.2.0",
+        "location": "line:5"
+      },
+      "id": "tarjetas.csv#5",
+      "timestamp_epoch": 2254785633,
+      "raw_timestamp": "2041-06-14T01:20:33",
+      "time_certainty": "exact",
+      "type": "card_access",
+      "original_record_id": "tarjetas.csv#5",
+      "problem": null,
+      "related_refs": [
+        "IV-07",
+        "P4",
+        "GEN",
+        "IV-07"
+      ],
+      "payload": {
+        "card_id": "IV-07",
+        "door_id": "P4",
+        "module_id": "GEN",
+        "direction": "enter",
+        "access_result": "granted"
+      },
+      "ingested_at_utc": "2026-12-02T18:01:40Z",
+      "schema_version": "1",
+      "correction_of": null
+    },
+    {
+      "event_id": "tarjetas.csv#7",
+      "occurred_at_utc": "2041-06-14T01:35:02Z",
+      "time_original": "2041-06-14T01:35:02",
+      "source_id": "tarjetas.csv",
+      "source_record_id": "line:7",
+      "record_original": "2041-06-14T01:35:02,MR-03,P5,GEN,RAD,OK",
+      "event_type": "card_read",
+      "content": {
+        "canonical_person_id": "MR-03",
+        "card_id": "MR-03",
+        "desde": "GEN",
+        "fecha_hora": "2041-06-14T01:35:02",
+        "hacia": "RAD",
+        "identity_as_recorded": "MR-03",
+        "puerta": "P5",
+        "reader_id": "P5",
+        "resultado": "OK",
+        "tarjeta": "MR-03",
+        "timestamp_utc": "2041-06-14T01:35:02Z"
+      },
+      "validation_status": "valid",
+      "diagnostics": [],
+      "provenance": {
+        "file": "tarjetas.csv",
+        "sha256": "cc345ed2ef4e66b7efeaff55c14305040b2d0e4670b09beea61058ee05a04a5e",
+        "parser_version": "0.2.0",
+        "location": "line:7"
+      },
+      "id": "tarjetas.csv#7",
+      "timestamp_epoch": 2254786502,
+      "raw_timestamp": "2041-06-14T01:35:02",
+      "time_certainty": "exact",
+      "type": "card_access",
+      "original_record_id": "tarjetas.csv#7",
+      "problem": null,
+      "related_refs": [
+        "MR-03",
+        "P5",
+        "RAD",
+        "MR-03"
+      ],
+      "payload": {
+        "card_id": "MR-03",
+        "door_id": "P5",
+        "module_id": "RAD",
+        "direction": "enter",
+        "access_result": "granted"
+      },
+      "ingested_at_utc": "2026-12-02T18:01:40Z",
+      "schema_version": "1",
+      "correction_of": null
+    },
+    {
+      "event_id": "tarjetas.csv#9",
+      "occurred_at_utc": "2041-06-14T01:39:47Z",
+      "time_original": "2041-06-14T01:39:47",
+      "source_id": "tarjetas.csv",
+      "source_record_id": "line:9",
+      "record_original": "2041-06-14T01:39:47,LP-04,P7,GEN,ALM,OK",
+      "event_type": "card_read",
+      "content": {
+        "canonical_person_id": "LP-04",
+        "card_id": "LP-04",
+        "desde": "GEN",
+        "fecha_hora": "2041-06-14T01:39:47",
+        "hacia": "ALM",
+        "identity_as_recorded": "LP-04",
+        "puerta": "P7",
+        "reader_id": "P7",
+        "resultado": "OK",
+        "tarjeta": "LP-04",
+        "timestamp_utc": "2041-06-14T01:39:47Z"
+      },
+      "validation_status": "valid",
+      "diagnostics": [],
+      "provenance": {
+        "file": "tarjetas.csv",
+        "sha256": "cc345ed2ef4e66b7efeaff55c14305040b2d0e4670b09beea61058ee05a04a5e",
+        "parser_version": "0.2.0",
+        "location": "line:9"
+      },
+      "id": "tarjetas.csv#9",
+      "timestamp_epoch": 2254786787,
+      "raw_timestamp": "2041-06-14T01:39:47",
+      "time_certainty": "exact",
+      "type": "card_access",
+      "original_record_id": "tarjetas.csv#9",
+      "problem": null,
+      "related_refs": [
+        "LP-04",
+        "P7",
+        "ALM",
+        "LP-04"
+      ],
+      "payload": {
+        "card_id": "LP-04",
+        "door_id": "P7",
+        "module_id": "ALM",
+        "direction": "enter",
+        "access_result": "granted"
+      },
+      "ingested_at_utc": "2026-12-02T18:01:40Z",
+      "schema_version": "1",
+      "correction_of": null
+    },
+    {
+      "event_id": "tarjetas.csv#10",
+      "occurred_at_utc": "2041-06-14T02:18:10Z",
+      "time_original": "2041-06-14T02:18:10",
+      "source_id": "tarjetas.csv",
+      "source_record_id": "line:10",
+      "record_original": "2041-06-14T02:18:10,DV-02,P2,DOR,LAB-A,OK",
+      "event_type": "card_read",
+      "content": {
+        "canonical_person_id": "DV-02",
+        "card_id": "DV-02",
+        "desde": "DOR",
+        "fecha_hora": "2041-06-14T02:18:10",
+        "hacia": "LAB-A",
+        "identity_as_recorded": "DV-02",
+        "puerta": "P2",
+        "reader_id": "P2",
+        "resultado": "OK",
+        "tarjeta": "DV-02",
+        "timestamp_utc": "2041-06-14T02:18:10Z"
+      },
+      "validation_status": "valid",
+      "diagnostics": [],
+      "provenance": {
+        "file": "tarjetas.csv",
+        "sha256": "cc345ed2ef4e66b7efeaff55c14305040b2d0e4670b09beea61058ee05a04a5e",
+        "parser_version": "0.2.0",
+        "location": "line:10"
+      },
+      "id": "tarjetas.csv#10",
+      "timestamp_epoch": 2254789090,
+      "raw_timestamp": "2041-06-14T02:18:10",
+      "time_certainty": "exact",
+      "type": "card_access",
+      "original_record_id": "tarjetas.csv#10",
+      "problem": null,
+      "related_refs": [
+        "DV-02",
+        "P2",
+        "LAB-A",
+        "DV-02"
+      ],
+      "payload": {
+        "card_id": "DV-02",
+        "door_id": "P2",
+        "module_id": "LAB-A",
+        "direction": "enter",
+        "access_result": "granted"
+      },
+      "ingested_at_utc": "2026-12-02T18:01:40Z",
+      "schema_version": "1",
+      "correction_of": null
+    },
+    {
+      "event_id": "tarjetas.csv#11",
+      "occurred_at_utc": "2041-06-14T02:22:36Z",
+      "time_original": "2041-06-14T02:22:36",
+      "source_id": "tarjetas.csv",
+      "source_record_id": "line:11",
+      "record_original": "2041-06-14T02:22:36,DV-02,P3,LAB-A,LAB-B,OK",
+      "event_type": "card_read",
+      "content": {
+        "canonical_person_id": "DV-02",
+        "card_id": "DV-02",
+        "desde": "LAB-A",
+        "fecha_hora": "2041-06-14T02:22:36",
+        "hacia": "LAB-B",
+        "identity_as_recorded": "DV-02",
+        "puerta": "P3",
+        "reader_id": "P3",
+        "resultado": "OK",
+        "tarjeta": "DV-02",
+        "timestamp_utc": "2041-06-14T02:22:36Z"
+      },
+      "validation_status": "valid",
+      "diagnostics": [],
+      "provenance": {
+        "file": "tarjetas.csv",
+        "sha256": "cc345ed2ef4e66b7efeaff55c14305040b2d0e4670b09beea61058ee05a04a5e",
+        "parser_version": "0.2.0",
+        "location": "line:11"
+      },
+      "id": "tarjetas.csv#11",
+      "timestamp_epoch": 2254789356,
+      "raw_timestamp": "2041-06-14T02:22:36",
+      "time_certainty": "exact",
+      "type": "card_access",
+      "original_record_id": "tarjetas.csv#11",
+      "problem": null,
+      "related_refs": [
+        "DV-02",
+        "P3",
+        "LAB-B",
+        "DV-02"
+      ],
+      "payload": {
+        "card_id": "DV-02",
+        "door_id": "P3",
+        "module_id": "LAB-B",
+        "direction": "enter",
+        "access_result": "granted"
+      },
+      "ingested_at_utc": "2026-12-02T18:01:40Z",
+      "schema_version": "1",
+      "correction_of": null
+    },
+    {
+      "event_id": "tarjetas.csv#12",
+      "occurred_at_utc": "2041-06-14T02:30:12Z",
+      "time_original": "2041-06-14T02:30:12",
+      "source_id": "tarjetas.csv",
+      "source_record_id": "line:12",
+      "record_original": "2041-06-14T02:30:12,AK-05,P2,DOR,LAB-A,OK",
+      "event_type": "card_read",
+      "content": {
+        "canonical_person_id": "AK-05",
+        "card_id": "AK-05",
+        "desde": "DOR",
+        "fecha_hora": "2041-06-14T02:30:12",
+        "hacia": "LAB-A",
+        "identity_as_recorded": "AK-05",
+        "puerta": "P2",
+        "reader_id": "P2",
+        "resultado": "OK",
+        "tarjeta": "AK-05",
+        "timestamp_utc": "2041-06-14T02:30:12Z"
+      },
+      "validation_status": "valid",
+      "diagnostics": [],
+      "provenance": {
+        "file": "tarjetas.csv",
+        "sha256": "cc345ed2ef4e66b7efeaff55c14305040b2d0e4670b09beea61058ee05a04a5e",
+        "parser_version": "0.2.0",
+        "location": "line:12"
+      },
+      "id": "tarjetas.csv#12",
+      "timestamp_epoch": 2254789812,
+      "raw_timestamp": "2041-06-14T02:30:12",
+      "time_certainty": "exact",
+      "type": "card_access",
+      "original_record_id": "tarjetas.csv#12",
+      "problem": null,
+      "related_refs": [
+        "AK-05",
+        "P2",
+        "LAB-A",
+        "AK-05"
+      ],
+      "payload": {
+        "card_id": "AK-05",
+        "door_id": "P2",
+        "module_id": "LAB-A",
+        "direction": "enter",
+        "access_result": "granted"
+      },
+      "ingested_at_utc": "2026-12-02T18:01:40Z",
+      "schema_version": "1",
+      "correction_of": null
+    },
+    {
+      "event_id": "tarjetas.csv#13",
+      "occurred_at_utc": "2041-06-14T02:40:05Z",
+      "time_original": "2041-06-14T02:40:05",
+      "source_id": "tarjetas.csv",
+      "source_record_id": "line:13",
+      "record_original": "2041-06-14T02:40:05,DV-02,P4,LAB-B,GEN,DENEGADO",
+      "event_type": "card_read",
+      "content": {
+        "canonical_person_id": "DV-02",
+        "card_id": "DV-02",
+        "desde": "LAB-B",
+        "fecha_hora": "2041-06-14T02:40:05",
+        "hacia": "GEN",
+        "identity_as_recorded": "DV-02",
+        "puerta": "P4",
+        "reader_id": "P4",
+        "resultado": "DENEGADO",
+        "tarjeta": "DV-02",
+        "timestamp_utc": "2041-06-14T02:40:05Z"
+      },
+      "validation_status": "valid",
+      "diagnostics": [],
+      "provenance": {
+        "file": "tarjetas.csv",
+        "sha256": "cc345ed2ef4e66b7efeaff55c14305040b2d0e4670b09beea61058ee05a04a5e",
+        "parser_version": "0.2.0",
+        "location": "line:13"
+      },
+      "id": "tarjetas.csv#13",
+      "timestamp_epoch": 2254790405,
+      "raw_timestamp": "2041-06-14T02:40:05",
+      "time_certainty": "exact",
+      "type": "card_access",
+      "original_record_id": "tarjetas.csv#13",
+      "problem": null,
+      "related_refs": [
+        "DV-02",
+        "P4",
+        "GEN",
+        "DV-02"
+      ],
+      "payload": {
+        "card_id": "DV-02",
+        "door_id": "P4",
+        "module_id": "GEN",
+        "direction": "enter",
+        "access_result": "denied"
+      },
+      "ingested_at_utc": "2026-12-02T18:01:40Z",
+      "schema_version": "1",
+      "correction_of": null
+    },
+    {
+      "event_id": "tarjetas.csv#14",
+      "occurred_at_utc": "2041-06-14T02:41:20Z",
+      "time_original": "2041-06-14T02:41:20",
+      "source_id": "tarjetas.csv",
+      "source_record_id": "line:14",
+      "record_original": "2041-06-14T02:41:20,DV-02,P3,LAB-B,LAB-A,OK",
+      "event_type": "card_read",
+      "content": {
+        "canonical_person_id": "DV-02",
+        "card_id": "DV-02",
+        "desde": "LAB-B",
+        "fecha_hora": "2041-06-14T02:41:20",
+        "hacia": "LAB-A",
+        "identity_as_recorded": "DV-02",
+        "puerta": "P3",
+        "reader_id": "P3",
+        "resultado": "OK",
+        "tarjeta": "DV-02",
+        "timestamp_utc": "2041-06-14T02:41:20Z"
+      },
+      "validation_status": "valid",
+      "diagnostics": [],
+      "provenance": {
+        "file": "tarjetas.csv",
+        "sha256": "cc345ed2ef4e66b7efeaff55c14305040b2d0e4670b09beea61058ee05a04a5e",
+        "parser_version": "0.2.0",
+        "location": "line:14"
+      },
+      "id": "tarjetas.csv#14",
+      "timestamp_epoch": 2254790480,
+      "raw_timestamp": "2041-06-14T02:41:20",
+      "time_certainty": "exact",
+      "type": "card_access",
+      "original_record_id": "tarjetas.csv#14",
+      "problem": null,
+      "related_refs": [
+        "DV-02",
+        "P3",
+        "LAB-A",
+        "DV-02"
+      ],
+      "payload": {
+        "card_id": "DV-02",
+        "door_id": "P3",
+        "module_id": "LAB-A",
+        "direction": "enter",
+        "access_result": "granted"
+      },
+      "ingested_at_utc": "2026-12-02T18:01:40Z",
+      "schema_version": "1",
+      "correction_of": null
+    }
+  ],
+  "excluded_event_count": 62
+}
