@@ -1,0 +1,1 @@
+{"event_id":"LIVE-TEST-01","event_type":"temperature_reading","occurred_at_utc":"2042-07-12T03:20:00Z","source_id":"java-simulator","source_record_id":"simulator:1","record_original":"{\"sensor\":\"T-ALM\",\"celsius\":-12.3}","content":{"module":"T-ALM","temp_c":-12.3},"validation_status":"valid","time_certainty":"exact","schema_version":"1"}
